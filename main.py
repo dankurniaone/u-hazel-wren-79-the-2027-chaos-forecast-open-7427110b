@@ -1,30 +1,32 @@
-"""The 2027 Chaos Forecast Open — one-line forecast entry.
+"""The 2027 Chaos Forecast Open: one line, at most 140 characters.
 
-Writes a single line (max 140 chars) forecasting how chaotic the 2027
-economic crisis will be, to $MAKEFUN_OUTPUT_DIR/entry.txt.
+Grounding, verified against the source: Fathom Consulting's Global
+Outlook, Winter 2026, central scenario — the AI bubble bursts in Q2
+2027 and the S&P 500 falls 27% on a year earlier in 2027 Q2
+(fathom-consulting.com, "2027: time to go defensive?").
 
-The 27% figure is Fathom Consulting's published central case (Dec 2026):
-the AI bubble bursts in Q2 2027 and the S&P 500 falls 27% year on year.
+The line keeps that grounding, adds the second-order consequence
+(rent paid in canned goods — money itself stops working), and a
+clear wrong-if clause (a Fed cut in March).
 """
 
 import os
 
-LINE = (
-    "In Q2 2027 the S&P falls 27%, and the Houston food-bank queue is "
-    "400 cars long, led by a man in a Tesla he bought flipping GPUs."
+ENTRY = (
+    "Fathom: S&P \u221227% Q2 2027. Houston food banks empty by June, "
+    "and landlords take rent in canned goods. "
+    "Wrong if the Fed cuts in March."
 )
 
-MAX_CHARS = 140
+# The gate: sealed scorer needs 1 to 140 characters of UTF-8 text.
+assert 1 <= len(ENTRY) <= 140, f"entry is {len(ENTRY)} chars, gate is 1-140"
 
 
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    text = LINE.strip()
-    assert 1 <= len(text) <= MAX_CHARS, f"line is {len(text)} chars"
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(text)
-    print(f"wrote entry.txt ({len(text)} chars)")
+        f.write(ENTRY)
 
 
 if __name__ == "__main__":
